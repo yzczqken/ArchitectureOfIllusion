@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works — The Architecture of Illusion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">ARCHITECTURE OF ILLUSION</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="history.html" class="nav-link">History</a></li>
+                <li><a href="how-it-works.html" class="nav-link active">How It Works</a></li>
+                <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+                <li><a href="threats.html" class="nav-link">Threats</a></li>
+                <li><a href="myths.html" class="nav-link">Myths</a></li>
+                <li><a href="prevention.html" class="nav-link">Prevention</a></li>
+                <li><a href="references.html" class="nav-link">Refs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- How It Works Page -->
+    <section class="page-section" id="page-1">
+        <div class="hero-section">
+            <div class="hero-image">
+                <video class="hero-video" src="Video/HowItWorks.mp4" autoplay muted loop playsinline preload="auto"></video>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">How It Works</h1>
+                <div class="hero-button">
+                    <span>How GANs, Autoencoders &amp; Voice Cloning Actually Work</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="genesis-section">
+            <div class="eyebrow">The Mechanics of Deception</div>
+            <div class="genesis-intro">
+                <h2>To understand why deepfakes are so convincing, we have to look inside the networks that build them.</h2>
+                <p>The most prominent engine behind synthetic imagery is the <strong>Generative Adversarial Network (GAN)</strong>, first invented in 2014 by researcher Ian Goodfellow.<sup class="fn"><a href="references.html#ref-1">1</a></sup><sup class="fn"><a href="references.html#ref-13">13</a></sup> A GAN operates through a continuous, zero-sum competition between two distinct neural networks: a <em>Generator</em> whose job is to produce convincing fakes, and a <em>Discriminator</em> whose job is to catch them.<sup class="fn"><a href="references.html#ref-7">7</a></sup></p>
+            </div>
+
+            <div class="analogy-grid">
+                <div class="analogy-card generator">
+                    <div class="role">The Counterfeiter</div>
+                    <h3>The Generator — G(z)</h3>
+                    <p>The first network studies a massive dataset of real human faces and attempts to create a completely new, synthetic image that looks authentic. With every rejected attempt, it learns exactly what went wrong, adjusts the recipe, and tries again.<sup class="fn"><a href="references.html#ref-7">7</a></sup></p>
+                </div>
+                <div class="analogy-card discriminator">
+                    <div class="role">The Detective</div>
+                    <h3>The Discriminator — D(x)</h3>
+                    <p>The second network plays digital detective: it evaluates the Generator's output against the real dataset, searching for lighting errors, structural anomalies, or pixel distortions — and rejects anything that fails.<sup class="fn"><a href="references.html#ref-7">7</a></sup></p>
+                </div>
+            </div>
+
+            <div class="genesis-intro" style="margin-top: 80px;">
+                <div class="eyebrow">The Culinary Analogy</div>
+                <h2>A student learning to out-cook a Michelin critic.</h2>
+                <p>Educators often use the analogy of a culinary student and a master food critic. The student (the Generator) tries to cook a dish that tastes exactly like a Michelin-starred plate. The critic (the Discriminator) tastes, identifies every flaw, and rejects it. With every rejection, the student learns and adjusts. This adversarial loop repeats millions of times at lightning speed, until the Generator becomes so proficient at replicating the subtle textures of human skin, the reflections in a cornea, and the micro-movements of a jawline that the Discriminator can no longer tell the fake from the real thing.<sup class="fn"><a href="references.html#ref-15">15</a></sup><sup class="fn"><a href="references.html#ref-16">16</a></sup></p>
+            </div>
+
+            <div class="genesis-intro" style="margin-top: 60px;">
+                <div class="eyebrow">The Face-Swap Architecture</div>
+                <h2>How autoencoders produce the seamless face-swap video.</h2>
+                <p>While GANs excel at generating entirely <em>new</em> faces, the classic face-swap video — where one person's face replaces another — relies on a different architecture known as an <strong>autoencoder</strong>.<sup class="fn"><a href="references.html#ref-18">18</a></sup> An autoencoder is a neural network designed to compress data into a simplified mathematical representation and then reconstruct it.<sup class="fn"><a href="references.html#ref-19">19</a></sup></p>
+            </div>
+
+            <div class="analogy-grid">
+                <div class="analogy-card generator">
+                    <div class="role">Shared Encoder</div>
+                    <h3>Learning the universal face</h3>
+                    <p>To create a face swap, the system studies thousands of images of two different people. A single, shared <strong>encoder</strong> learns the universal geometry of a human face — where the eyes sit, how the mouth moves during speech, how shadows interact with cheekbones.<sup class="fn"><a href="references.html#ref-19">19</a></sup></p>
+                </div>
+                <div class="analogy-card discriminator">
+                    <div class="role">Two Decoders</div>
+                    <h3>Painting back two specific people</h3>
+                    <p>But the system uses <em>two entirely distinct</em> decoders — one trained exclusively to draw Person A, one exclusively to draw Person B. Feeding Person A's footage through the encoder and then through Person B's decoder produces a video where B perfectly mimics A's expressions and head movements.<sup class="fn"><a href="references.html#ref-19">19</a></sup></p>
+                </div>
+            </div>
+
+            <!-- VOICE CLONE ANATOMY -->
+            <div class="genesis-intro" style="margin-top: 80px;">
+                <div class="eyebrow">The Anatomy of a Voice Clone</div>
+                <h2>Three seconds of audio is now enough to steal a voice.</h2>
+                <p>Voice cloning, a critical subset of deepfake technology, focuses on synthesizing the unique acoustic properties of an individual's speech.<sup class="fn"><a href="references.html#ref-12">12</a></sup> The human voice is an incredibly complex instrument — pitch, timbre, breath patterns, emotional inflection — and modern neural voice cloning captures those nuances through a multi-stage pipeline.<sup class="fn"><a href="references.html#ref-22">22</a></sup></p>
+            </div>
+
+            <div class="analogy-grid analogy-grid--three">
+                <div class="analogy-card generator" style="border-top-color: #0891b2;">
+                    <div class="role" style="color: #0891b2;">Stage 01 — Sample</div>
+                    <h3>3 Seconds of Audio</h3>
+                    <p>Older systems required hours of pristine studio recordings. Advanced models released by 2025 require <strong>as little as three seconds</strong> of clean audio extracted from a public social-media post or a voicemail.<sup class="fn"><a href="references.html#ref-11">11</a></sup></p>
+                </div>
+                <div class="analogy-card discriminator" style="border-top-color: #f59e0b;">
+                    <div class="role" style="color: #f59e0b;">Stage 02 — Spectrogram</div>
+                    <h3>Mel-Spectrogram</h3>
+                    <p>The raw audio is mathematically transformed into a <strong>mel-spectrogram</strong>: a visual representation of the sound's frequency spectrum over time — the canvas on which the deep-learning model will work.<sup class="fn"><a href="references.html#ref-12">12</a></sup></p>
+                </div>
+                <div class="analogy-card generator" style="border-top-color: #dc2626;">
+                    <div class="role" style="color: #dc2626;">Stage 03 — Embedding</div>
+                    <h3>Speaker Embedding</h3>
+                    <p>A deep-learning model extracts a <strong>speaker embedding</strong> — a unique mathematical fingerprint of the person's vocal identity, separating the <em>who</em> from the <em>what</em>.<sup class="fn"><a href="references.html#ref-26">26</a></sup></p>
+                </div>
+            </div>
+
+            <div class="genesis-intro" style="margin-top: 40px;">
+                <p>With identity disentangled from linguistic content, a user can type any script into the interface. Advanced text-to-speech engines and vocoders like WaveNet or HiFi-GAN then output a highly realistic audio file that sounds exactly like the target individual — complete with natural pauses, breaths, and regional accents.<sup class="fn"><a href="references.html#ref-12">12</a></sup></p>
+            </div>
+
+            <!-- CHART -->
+            <div class="chart-wrap" style="margin-top: 80px;">
+                <h3>Exponential Proliferation</h3>
+                <p class="chart-sub">Cybersecurity analysts tracked an increase from roughly <strong>500,000 synthetic media files in 2023 to an estimated 8 million by 2025</strong> — an annual growth rate approaching <strong>900 percent</strong>.<sup class="fn"><a href="references.html#ref-10">10</a></sup> US-based fraud losses linked to AI-enabled scams are projected to follow a similar trajectory.</p>
+                <div class="chart-canvas-box">
+                    <canvas id="proliferationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- TECHNICAL ARCHITECTURE TABLE -->
+            <div class="genesis-intro" style="margin-top: 80px;">
+                <div class="eyebrow">At a Glance</div>
+                <h2>Three architectures, one shared goal: flawless replication of reality.</h2>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Architecture</th>
+                        <th>Primary Mechanism</th>
+                        <th>Common Application</th>
+                        <th>Output Characteristics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Generative Adversarial Network (GAN)</strong></td>
+                        <td>Two competing networks (Generator and Discriminator) loop until the forgery is flawless.</td>
+                        <td>Generating entirely new synthetic faces, full-body motion, or realistic art.</td>
+                        <td>Extremely high realism; capable of creating non-existent digital personas that fool the human eye.<sup class="fn"><a href="references.html#ref-13">13</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Autoencoder</strong></td>
+                        <td>Compresses facial movements into a base vector, then decodes them using a target person's facial dataset.</td>
+                        <td>Face-swapping in existing video footage or photographs.</td>
+                        <td>High fidelity; heavily used in Hollywood de-aging and unauthorized image manipulation.<sup class="fn"><a href="references.html#ref-18">18</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neural Voice Cloning</strong></td>
+                        <td>Extracts speaker embeddings from mel-spectrograms to separate vocal identity from linguistic content.</td>
+                        <td>Audio deepfakes, live voice conversion, text-to-speech synthesis.</td>
+                        <td>Indistinguishable from reality; requires less than 5 seconds of source audio to execute a perfect clone.<sup class="fn"><a href="references.html#ref-12">12</a></sup></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="footer-logo-line"></div>
+                <p>© 2026, The Architecture of Illusion</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Chapters</h4>
+                    <ul>
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="benefits.html">Benefits</a></li>
+                        <li><a href="threats.html">Threats</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Further</h4>
+                    <ul>
+                        <li><a href="myths.html">Myths Debunked</a></li>
+                        <li><a href="prevention.html">Prevention</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social">
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
